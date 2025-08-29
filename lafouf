@@ -1,0 +1,364 @@
+### 1. `package.json`
+```json
+{
+  "name": "la-fouf",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "framer-motion": "^11.0.0",
+    "lucide-react": "^0.344.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.0",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.3",
+    "vite": "^5.2.0"
+  }
+}
+```
+
+---
+
+### 2. `vite.config.js`
+```js
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+})
+```
+
+---
+
+### 3. `tailwind.config.js`
+```js
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ["Playfair Display", "serif"],
+        serif: ["Cormorant Garamond", "serif"],
+      },
+      animation: {
+        'spin-slow': 'spin 6s linear infinite',
+      },
+    },
+  },
+  plugins: [],
+}
+```
+
+---
+
+### 4. `postcss.config.js`
+```js
+export default {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+}
+```
+
+---
+
+### 5. `index.html`
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>La Fouf</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-rose-50">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```
+
+---
+
+### 6. `src/main.jsx`
+```jsx
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import './index.css'
+import LaFouf from './App.jsx'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <LaFouf />
+  </React.StrictMode>,
+)
+```
+
+---
+
+### 7. `src/index.css`
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+```
+
+---
+
+### 8. `src/App.jsx`
+```jsx
+import React from "react";
+import { motion } from "framer-motion";
+import { Flower } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+export default function LaFouf() {
+  const nav = ["Maison", "Les Services", "Atelier", "Avant & Après", "Côté Obscur", "Les Notes", "Le Contact"];
+
+  const categories = {
+    "Aesthetic": [
+      "Anal Bleaching",
+      "Skin Tightening",
+      "Stretch Mark Lightening",
+      "Botox",
+      "Henna Tattoos",
+      "Clitoris Jewelry",
+      "Permanent Jewelry",
+      "Laser",
+      "Skin Lightening",
+      "Pubic Hair Grooming",
+      "Waxing",
+      "Sea Salt Scrubs",
+      "Labia Fluff"
+    ],
+    "Intimate Wellness": [
+      "Red Light Therapy for the V-Zone",
+      "Laser Vaginal Rejuvenation",
+      "Vag Steams",
+      "Vaginal Rejuvenation",
+      "Enemas",
+      "Hydrafacial Intime",
+      "Massage Sensuel"
+    ],
+    "Surgical": [
+      "Vaginoplasty",
+      "Labiaplasty",
+      "Hymenoplasty",
+      "Clitorial Hood Reduction",
+      "Perineorrhaphy",
+      "Fat Grafting"
+    ]
+  };
+
+  const atelierItems = [
+    "Luxurious Lingerie",
+    "Oils"
+  ];
+
+  return (
+    <div className="font-serif text-[#6a1f4e] bg-gradient-to-b from-rose-50 via-pink-50 to-rose-100">
+      {/* HEADER */}
+      <header className="sticky top-0 z-50 backdrop-blur bg-rose-50/80 shadow-sm border-b border-rose-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-20">
+          <div className="flex items-center gap-2">
+            <Flower className="w-7 h-7 text-rose-700" />
+          </div>
+          <nav className="hidden md:flex gap-6 text-sm uppercase">
+              {nav.map((n)=> (
+                <a key={n} href={n === 'Avant & Après' ? '#results' : `#${n.toLowerCase().replace(/ /g,'-')}` } className="hover:text-rose-800 transition-colors">
+                  {n}
+                </a>
+              ))}
+            </nav>
+          <Button className="rounded-full px-6 py-2 bg-rose-700 text-white hover:bg-rose-800 font-medium shadow-md" asChild>
+            <a href="#rsvp">Réserver</a>
+          </Button>
+        </div>
+      </header>
+
+      {/* HERO */}
+      <section className="relative overflow-hidden">
+        <motion.img 
+          initial={{scale: 1.1, opacity: 0}}
+          animate={{scale: 1, opacity: 1}}
+          transition={{duration: 2, ease: "easeOut"}}
+          src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=2070&auto=format&fit=crop"
+          alt="Fleur Sensuelle" 
+          className="w-full h-[90vh] object-cover object-center" 
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-rose-900/70 via-pink-900/40 to-transparent flex flex-col items-center justify-center text-center px-4">
+          <motion.h1 initial={{opacity:0, y:20}} animate={{opacity:1, y:0}} transition={{duration:1}} className="text-5xl md:text-7xl font-display italic text-white tracking-wide drop-shadow-lg">
+            La Fouf
+          </motion.h1>
+          <motion.p initial={{opacity:0, y:20}} animate={{opacity:1, y:0}} transition={{duration:1.5}} className="mt-6 text-lg md:text-2xl text-rose-100/90 max-w-2xl italic">
+            A sanctuary of féminité and sensualité, where hidden beauty blooms into your perfect aesthetic.
+          </motion.p>
+          <motion.div initial={{opacity:0, y:20}} animate={{opacity:1, y:0}} transition={{duration:2.5}} className="mt-8">
+            <Button className="rounded-full px-8 py-3 bg-rose-700 text-white hover:bg-rose-800 text-lg font-medium shadow-lg" asChild>
+              <a href="#les-services">fleurir</a>
+            </Button>
+          </motion.div>
+        </div>
+        <motion.div 
+          initial={{opacity:0}}
+          animate={{opacity:1}}
+          transition={{delay:2, duration:2}} 
+          className="absolute bottom-0 w-full flex justify-center mb-6"
+        >
+          <Flower className="w-10 h-10 text-rose-100 animate-bounce"/>
+        </motion.div>
+      </section>
+
+      {/* LES SERVICES */}
+      <section id="les-services" className="py-24 bg-rose-50 text-rose-900 relative overflow-hidden">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center relative z-10">
+          <h2 className="font-display italic text-5xl mb-6 text-rose-700">Les Services</h2>
+
+          {Object.entries(categories).map(([category, services]) => (
+            <div key={category} className="mb-16">
+              <h3 className="text-3xl font-display italic text-rose-600 mb-8">{category}</h3>
+              <div className="grid md:grid-cols-2 gap-8">
+                {services.map((service) => (
+                  <div key={service} className="rounded-2xl overflow-hidden shadow-lg border border-rose-200 bg-white">
+                    <div className="p-6">
+                      <h4 className="font-display italic text-2xl mb-3">{service}</h4>
+                      <p className="text-sm text-rose-700 italic">A refined service dedicated to intimate beauty and wellness.</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ATELIER */}
+      <section id="atelier" className="py-24 bg-pink-50 text-rose-900 relative overflow-hidden">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center relative z-10">
+          <h2 className="font-display italic text-5xl mb-6 text-rose-700">Atelier</h2>
+          <p className="max-w-2xl mx-auto text-lg italic text-rose-700 mb-12">
+            Discover exquisite pieces and refined creations to elevate your féminité and intimate rituals.
+          </p>
+          <div className="grid md:grid-cols-2 gap-8">
+            {atelierItems.map((item) => (
+              <div key={item} className="rounded-2xl overflow-hidden shadow-lg border border-rose-200 bg-white">
+                <div className="p-6">
+                  <h4 className="font-display italic text-2xl mb-3">{item}</h4>
+                  <p className="text-sm text-rose-700 italic">An elegant creation to enhance your féminité.</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* DARK SIDE */}
+      <section id="côté-obscur" className="py-24 bg-gradient-to-b from-black via-rose-950 to-purple-900 text-rose-100 relative overflow-hidden">
+        <Flower className="absolute top-10 left-10 w-12 h-12 text-rose-800 opacity-30 animate-spin-slow" />
+        <Flower className="absolute bottom-10 right-10 w-16 h-16 text-rose-700 opacity-40 animate-pulse" />
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center relative z-10">
+          <h2 className="font-display italic text-5xl mb-6 text-rose-300">Côté Obscur</h2>
+          <p className="max-w-2xl mx-auto text-lg italic text-rose-200 mb-10">
+            Enter the velvet shadows of mystery — where desire deepens, elegance darkens, and forbidden passion blooms like a nocturnal flower.
+          </p>
+          <p className="text-sm text-rose-400 italic mb-12">"In darkness, beauty murmurs more softly."</p>
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              {title: "Velours Noir"},
+              {title: "Crimson Obscurité"},
+              {title: "Nuit Mystérieuse"},
+            ].map((item) => (
+              <motion.div key={item.title} whileHover={{scale:1.05}} className="rounded-2xl overflow-hidden shadow-2xl border border-rose-900 bg-black/60">
+                <div className="p-6">
+                  <h3 className="font-display italic text-2xl text-rose-200">{item.title}</h3>
+                  <p className="text-xs text-rose-400 italic mt-1">"Secrets bloom in the dark."</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="bg-rose-950 text-rose-50 py-16 relative overflow-hidden">
+        <Flower className="absolute top-5 left-5 w-10 h-10 text-rose-400 opacity-30 animate-pulse" />
+        <Flower className="absolute bottom-5 right-5 w-12 h-12 text-rose-600 opacity-40 animate-bounce" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-5 gap-10">
+          <div>
+            <h3 className="font-display italic text-2xl mb-4 text-rose-300 flex items-center gap-2"> <Flower className="w-5 h-5 text-rose-400"/> La Fouf</h3>
+            <p className="text-sm text-rose-200 italic">An intimate retreat where elegance caresses modern sensual wellness.</p>
+            <p className="text-xs text-rose-400 italic mt-2">"Voilée de douceur, éternellement féminine."</p>
+          </div>
+          <div>
+            <h4 className="font-display italic text-xl mb-3">Visit</h4>
+            <ul className="space-y-2 text-sm">
+              <li><a href="#les-services" className="hover:underline">Les Services</a></li>
+              <li><a href="#results" className="hover:underline">Avant & Après</a></li>
+              <li><a href="#atelier" className="hover:underline">Atelier</a></li>
+              <li><a href="#côté-obscur" className="hover:underline">Côté Obscur</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-display italic text-xl mb-3">Locations</h4>
+            <ul className="space-y-2 text-sm">
+              <li>Las Vegas</li>
+              <li>Miami</li>
+              <li>Nashville</li>
+              <li>Scottsdale</li>
+              <li>Atlanta</li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-display italic text-xl mb-3">Connect</h4>
+            <ul className="space-y-2 text-sm">
+              <li><a href="#" className="hover:underline">Instagram</a></li>
+              <li><a href="#" className="hover:underline">Facebook</a></li>
+              <li><a href="#" className="hover:underline">TikTok</a></li>
+              <li><a href="#" className="hover:underline">YouTube</a></li>
+              <li><a href="#" className="hover:underline">Snapchat</a></li>
+              <li><a href="#" className="hover:underline">Threads</a></li>
+              <li><a href="#" className="hover:underline">OnlyFans</a></li>
+              <li><a href="#le-contact" className="hover:underline">Le Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <div className="text-center mt-10 text-xs text-rose-300 italic">© {new Date().getFullYear()} La Fouf. All rights reserved. Secrets remain veiled.</div>
+      </footer>
+    </div>
+  );
+}
+```
+
+---
+
+### 9. Initialize GitHub Repo
+```bash
+# Create repo locally
+mkdir la-fouf
+cd la-fouf
+
+# Add files (package.json, src/, index.html, etc.)
+npm install
+
+git init
+git add .
+git commit -m "Initial commit - La Fouf website"
+
+# Create GitHub repo from GitHub dashboard, then:
+git remote add origin https://github.com/YOUR-USERNAME/la-fouf.git
+git push -u origin main
